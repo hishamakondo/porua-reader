@@ -1,0 +1,28 @@
+# frozen_string_literal: true
+
+default_platform(:android)
+
+desc "Verify Rust, C++, Kotlin, Swift, Dart, and Ruby project integrity"
+lane :verify_polyglot do
+  sh("ruby ../scripts/porua_tooling.rb --test")
+  sh("ruby ../scripts/porua_tooling.rb --audit")
+  sh("cargo test --manifest-path ../rust_core/Cargo.toml")
+  sh("flutter analyze ..")
+  sh("flutter test ..")
+end
+
+platform :android do
+  desc "Run Rust Android build + Flutter tests + Release APK"
+  lane :release_apk do
+    verify_polyglot
+    sh("pwsh -File ../rust_core/build_android.ps1")
+    sh("flutter build apk --release")
+  end
+end
+
+platform :ios do
+  desc "Build unsigned iOS runner for CI verification"
+  lane :ci_ios do
+    sh("flutter build ios --release --no-codesign")
+  end
+end

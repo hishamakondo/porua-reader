@@ -1,0 +1,4 @@
+# frozen_string_literal: true
+
+app_identifier("com.porua.porua")
+package_name("com.porua.porua")
