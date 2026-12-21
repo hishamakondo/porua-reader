@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-hind-siliguri), var(--font-bengali), var(--font-sans), system-ui, -apple-system, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.font-reader-serif {
+  font-family: var(--font-bengali-serif), Georgia, "Times New Roman", serif;
+}
+
+.font-reader-sans {
+  font-family: var(--font-bengali), var(--font-sans), system-ui, sans-serif;
+}
+
+.font-reader-hind {
+  font-family: var(--font-hind-siliguri), var(--font-bengali), var(--font-sans), system-ui, sans-serif;
+}
+
+.porua-sepia-filter {
+  filter: sepia(0.85) hue-rotate(-10deg) saturate(0.95) brightness(0.96);
+}
+
+.porua-dark-invert-filter {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
